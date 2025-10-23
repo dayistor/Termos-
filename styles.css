@@ -1,0 +1,104 @@
+/* VARIABLES HSL GLOBALES */
+:root {
+  --color-primary: hsl(353, 65%, 35%); /* #951F2B (Rojo Vino) */
+  --color-secondary: hsl(57, 28%, 53%); /* #A5A36C (Verde Oliva Medio) */
+  --color-dark: hsl(57, 22%, 26%); /* #535233 (Verde Oliva Oscuro) */
+}
+
+/* ====== RESET GLOBAL ====== */
+html { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+
+/* El BODY ya no tiene un fondo fijo para que el JS lo maneje */
+body {
+  margin: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Transición para suavizar el efecto mousemove */
+  transition: background-color 0.1s ease; 
+}
+
+/* ====== ENCABEZADOS y TEXTO NATIVO ====== */
+h1 {
+  color: var(--color-primary);
+  border-bottom: 4px solid currentColor;
+}
+
+h2 { 
+    color: var(--color-secondary); 
+}
+
+p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  color: var(--color-dark);
+}
+
+li { color: var(--color-dark); } 
+th { color: var(--color-primary); }
+td { color: var(--color-dark); }
+
+/* ====== ENLACES ====== */
+a {
+  color: var(--color-primary); 
+  border-bottom: 2px solid currentColor;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+a:hover { 
+    color: var(--color-dark);
+}
+a:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 2px;
+}
+
+/* ====== IMÁGENES ====== */
+.object-fit-cover { object-fit: cover; }
+
+/* ====== BOTÓN FLOTANTE WHATSAPP (Se deja el verde de marca) ====== */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+  z-index: 1055;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease, opacity .2s ease;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.whatsapp-float.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  background-color: #20b954;
+  transform: scale(1.08);
+  outline: none;
+}
+
+@media (max-width: 575.98px) {
+  footer { padding-bottom: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; }
+}
